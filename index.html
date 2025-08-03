@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+
+<body>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        
+        .card{
+        margin: auto;
+        margin-left: 90px;
+        }
+        .product{
+            display: none;
+        }
+        .products{
+            display: none;
+            
+        }
+        .shirt{
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+
+
+
+
+    <div class="container mt-4 text-center">
+        <h3>Filter by Category</h3>
+        <button class="filter btn btn-info" data-category="all">All</button>
+        <button class="filter btn btn-info" data-category="electronics">Electronics</button>
+        <button class="filter btn btn-info" data-category="clothing">Clothing</button>
+    </div>
+
+    <div class="row product-row mt-4  ">
+        <div class="col-lg-3 product" data-category="electronics">
+            <div class="card " style="width: 18rem;" >
+                <img class="card-img-top" src="laptop-computer-travel-37983668.webp" alt="Card image cap">
+                <div class="card-body">
+                    <h5 class="card-title">Laptop</h5>
+                    <p class="card-text">Price $20,200</p>
+                    <a href="#" class="btn btn-primary">Add to cart</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 product" data-category="clothing">
+            <div class="card" style="width: 18rem;">
+                <img class="card-img-top shirt" src="WhatsApp-Image-2024-04-17-at-3.42.11-PM-1-scaled.webp" alt="Card image cap">
+                <div class="card-body">
+                    <h5 class="card-title">T-Shirt</h5>
+                    <p class="card-text">Price $950</p>
+                    <a href="#" class="btn btn-primary">Add to cart</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 product" data-category="electronics">
+            <div class="card" style="width: 18rem;">
+                <img class="card-img-top " src="360_F_580552659_mmc83v3u0ZaBNzidYH5lH05XvpEqGcNb.jpg" alt="Card image cap">
+                <div class="card-body">
+                    <h5 class="card-title">Microphone</h5>
+                    <p class="card-text">Price $2000</p>
+                    <a href="#" class="btn btn-primary">Add to cart</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="products">
+        <div class="product" data-category="electronics">Laptop</div>
+        <div class="product" data-category="clothing">T-Shirt</div>
+        <div class="product" data-category="electronics">Microphone</div>
+
+
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $(".filter").click(function () {
+                let category = $(this).data("category");
+
+                if (category === "all") {
+                    $(".product").show()
+                } else {
+                    $(".product").hide().filter(`[data-category="${category}"]`).show()
+                }
+
+            })
+
+        })
+    </script>
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
